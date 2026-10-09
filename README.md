@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/shelly_pro_3em_modbus/brand/logo.png" alt="Shelly Pro 3EM (Modbus)" width="420">
+</p>
+
 # Shelly Pro 3EM (Modbus)
 
 A custom [Home Assistant](https://www.home-assistant.io/) integration for the
@@ -236,7 +240,9 @@ python -m venv .venv
 > minimal shims for them into the virtual environment.
 
 The brand images in `custom_components/shelly_pro_3em_modbus/brand` are generated
-by `scripts/generate_brand_assets.py` (requires Pillow).
+by `scripts/generate_brand_assets.py` (requires Pillow). They are composed from the
+official Shelly mark and wordmark that are vendored in `scripts/assets`, so no
+download is needed to regenerate them.
 
 ## License
 
