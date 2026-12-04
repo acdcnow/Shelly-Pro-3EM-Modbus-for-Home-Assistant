@@ -46,7 +46,7 @@ components and creates a device with all measurements, energies and error flags.
 
 | Requirement | Value |
 | --- | --- |
-| Home Assistant | 2026.9 or newer |
+| Home Assistant | 2026.9 or newer; 2026.12 is supported since version 1.0.3 |
 | Marketplace | Home Assistant 2026.11 or newer, for installation through the Marketplace |
 | Shelly firmware | 1.1.0 or newer (Modbus support for the Pro 3EM) |
 | Device setting | *Modbus TCP* enabled in the device web interface |
@@ -54,8 +54,8 @@ components and creates a device with all measurements, energies and error flags.
 
 ## Compatibility
 
-The integration supports Home Assistant 2026.9 and newer and is prepared for
-Home Assistant 2026.12:
+**Version 1.0.3 is ready for Home Assistant 2026.12.** Use this version or newer
+on 2026.12; the integration also supports Home Assistant 2026.9 and newer:
 
 - The manifest declares the category `energy.meters_monitoring` and the
   connectivity `modbus`, so the Marketplace lists and filters the integration
@@ -306,9 +306,9 @@ debug logs.
 
 ## Release notes
 
-The current release is **1.0.3**, which adds the Marketplace metadata and
-`UpdateFailedUnreachable` support without changing entities, unique IDs or the
-register map. Published releases are on the
+The current release is **1.0.3**, the version to use with Home Assistant 2026.12.
+It adds the Marketplace metadata and `UpdateFailedUnreachable` support without
+changing entities, unique IDs or the register map. Published releases are on the
 [releases page](https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant/releases).
 
 ## License

@@ -67,9 +67,10 @@ it is not a Shelly device with an energy meter component.
 
 ## Compatibility
 
-Requires **Home Assistant 2026.9 or newer** and supports **2026.12**, including
-the Marketplace category and connectivity metadata and `UpdateFailedUnreachable`
-for a meter that cannot be reached.
+Version **1.0.3** is ready for **Home Assistant 2026.12** and requires
+**Home Assistant 2026.9 or newer**. It declares the Marketplace category and
+connectivity metadata and raises `UpdateFailedUnreachable` for a meter that cannot
+be reached.
 
 ## Full documentation
 
