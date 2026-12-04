@@ -1,8 +1,12 @@
-<p align="center">
-  <img src="custom_components/shelly_pro_3em_modbus/brand/logo.png" alt="Shelly Pro 3EM (Modbus)" width="420">
-</p>
-
 # Shelly Pro 3EM (Modbus)
+
+<!-- ha-marketplace:exclude-start -->
+[![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Shelly-Pro-3EM-Modbus-for-Home-Assistant&category=integration)
+[![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
+[![Version](https://img.shields.io/badge/version-1.0.3-green)](https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant/releases)
+<!-- ha-marketplace:exclude-end -->
+
+![Shelly Pro 3EM (Modbus)](custom_components/shelly_pro_3em_modbus/brand/logo.png)
 
 A custom [Home Assistant](https://www.home-assistant.io/) integration for the
 **Shelly Pro 3EM** and **Shelly Pro 3EM-400** energy meters that talks to the
@@ -12,52 +16,71 @@ The integration is configured completely in the UI, reads the registers that
 Allterco Robotics documents for the `EM`, `EMData`, `EM1` and `EM1Data`
 components and creates a device with all measurements, energies and error flags.
 
-> This integration is not affiliated with Allterco Robotics. *Shelly* is a
-> trademark of Allterco Robotics.
-
 ## Features
 
-- **UI configuration** — host, port, Modbus unit ID; no YAML needed
-- **Reconfigure and options flow** — change the connection, the polling interval,
-  the timeout and which entity groups are created
-- **Automatic profile detection** — detects whether the device runs the default
-  `triphase` profile (one `EM` component) or the `monophase` profile (three `EM1`
-  components) and creates the matching entities
-- **Device information from the device** — MAC address, model code and device name are
-  read from the registers, so the device in Home Assistant is identified by its
-  serial number instead of its IP address. Devices that do not fill the name registers
-  (the current firmware does not) get the friendly name of their model code
-- **Per phase measurements** — voltage, current, active power, apparent power,
-  power factor and frequency for each phase
-- **Energies** — active, returned, reactive and fundamental energy per phase plus
-  the totals, ready for the energy dashboard
-- **Error flags** — meter errors, phase sequence error, neutral conductor errors
-  and the overvoltage/overcurrent/overpower alarms per phase
-- **One persistent connection** — the registers of a component are read in a
-  single Modbus request per polling cycle, and a lost connection is re-established
-  automatically
-- **Diagnostics** — downloadable diagnostics with the device information, the
-  current register values and the blocks that could not be read
-- **Translations** — English and German
+- **UI configuration.** Host, port and Modbus unit ID are set in the UI; no YAML
+  is needed.
+- **Reconfigure and options flow.** The connection, the polling interval, the
+  timeout and the entity groups can be changed without re-adding the integration.
+- **Automatic profile detection.** The integration detects whether the device runs
+  the default `triphase` profile (one `EM` component) or the `monophase` profile
+  (three `EM1` components) and creates the matching entities.
+- **Device identity from the device.** MAC address, model code and device name are
+  read from the registers, so the device is identified by its serial number
+  instead of its IP address. Devices that do not fill the name registers get the
+  friendly name of their model code.
+- **Per phase measurements.** Voltage, current, active power, apparent power,
+  power factor and frequency for each phase.
+- **Energies.** Active, returned, reactive and fundamental energy per phase plus
+  the totals, ready for the energy dashboard.
+- **Error flags.** Meter errors, phase sequence error, neutral conductor errors
+  and the overvoltage, overcurrent and overpower alarms per phase.
+- **One persistent connection.** The registers of a component are read in a single
+  Modbus request per polling cycle, and a lost connection is re-established
+  automatically.
+- **Diagnostics.** Downloadable diagnostics with the device information, the
+  current register values and the blocks that could not be read.
+- **Translations.** English and German.
 
 ## Requirements
 
 | Requirement | Value |
 | --- | --- |
 | Home Assistant | 2026.9 or newer |
+| Marketplace | Home Assistant 2026.11 or newer, for installation through the Marketplace |
 | Shelly firmware | 1.1.0 or newer (Modbus support for the Pro 3EM) |
 | Device setting | *Modbus TCP* enabled in the device web interface |
 | Network | Port 502 reachable from the Home Assistant host |
 
+## Compatibility
+
+The integration supports Home Assistant 2026.9 and newer and is prepared for
+Home Assistant 2026.12:
+
+- The manifest declares the category `energy.meters_monitoring` and the
+  connectivity `modbus`, so the Marketplace lists and filters the integration
+  correctly.
+- A meter that cannot be reached raises `UpdateFailedUnreachable` on Home
+  Assistant 2026.12 and newer. The entities become unavailable and Home Assistant
+  logs a single information line instead of an error. Older versions keep the
+  previous behavior.
+- The GitHub-only sections of this README are marked for the Marketplace, so the
+  installation steps are left out of the Marketplace listing.
+
 ## Installation
 
-### HACS (recommended)
+<!-- ha-marketplace:exclude-start -->
 
-1. Open HACS and choose **Integrations**.
-2. Open the three dot menu and choose **Custom repositories**.
-3. Add `https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant` as
-   repository with the category **Integration**.
-4. Search for *Shelly Pro 3EM* in HACS, install it and restart Home Assistant.
+### Marketplace
+
+The Marketplace is part of Home Assistant 2026.11 and newer.
+
+1. Open the Marketplace in Home Assistant.
+2. Search for **Shelly Pro 3EM** and install the integration.
+3. Restart Home Assistant when asked.
+
+If the repository is not in the catalog yet, open the badge above and add it as
+a custom repository, or use the manual installation.
 
 ### Manual
 
@@ -65,17 +88,19 @@ Copy the folder `custom_components/shelly_pro_3em_modbus` into the
 `custom_components` folder of your Home Assistant configuration and restart Home
 Assistant.
 
+<!-- ha-marketplace:exclude-end -->
+
 ## Enable Modbus on the Shelly device
 
 1. Open the web interface of the device (`http://<device ip>`) or the Shelly app.
-2. Go to **Settings → Modbus** (newer firmware: **Settings → Connectivity →
-   Modbus**) and enable it. The server listens on port 502.
+2. Go to **Settings** > **Modbus** (newer firmware: **Settings** > **Connectivity**
+   > **Modbus**) and enable it. The server listens on port 502.
 3. Make sure the unit ID (slave address) matches the value you enter in Home
    Assistant. The Shelly default is `1`.
 
 ## Configuration
 
-1. Go to **Settings → Devices & services → Add integration**.
+1. Go to **Settings** > **Devices & services** > **Add integration**.
 2. Search for **Shelly Pro 3EM (Modbus)**.
 3. Enter host, port and unit ID. The integration reads the device information
    registers and refuses to set up if the device does not answer or if it is not a
@@ -138,6 +163,21 @@ of the device as well, the resettable counters are disabled by default.
 Energies are provided in the unit that the device reports (`Wh` and `varh`).
 Home Assistant converts them to your preferred unit for the display and for the
 energy dashboard.
+
+## How it works
+
+The integration opens one Modbus TCP connection per device and keeps it open.
+Every poll reads the register blocks of the active profile, one request per block,
+and decodes the values with the byte order of the device.
+
+The profile is detected during setup: the `EM` component exists only in the
+triphase profile and the `EM1` components only in the monophase profile. When the
+device stops answering, the coordinator retries with a fresh connection. If every
+block of the profile keeps failing, the integration probes the device again and
+reloads itself when the profile changed.
+
+A block that cannot be read only marks its own entities unavailable; the
+diagnostics show which blocks failed during the last poll.
 
 ## Register map
 
@@ -208,9 +248,19 @@ taken a moment apart while the load changes.
 
 ## Troubleshooting
 
+Enable debug logging in `configuration.yaml` to see the register reads and the
+reconnects:
+
+```yaml
+logger:
+  default: info
+  logs:
+    custom_components.shelly_pro_3em_modbus: debug
+```
+
 | Problem | Cause and solution |
 | --- | --- |
-| `Failed to connect to the Modbus server` | Modbus TCP is not enabled on the device, the port is wrong or another master already holds the connection. Check *Settings → Modbus* on the device. |
+| `Failed to connect to the Modbus server` | Modbus TCP is not enabled on the device, the port is wrong or another master already holds the connection. Check **Settings** > **Modbus** on the device. |
 | `The device responded, but it is not a Shelly device...` | Modbus is enabled at that address but it is not a Shelly Pro 3EM. |
 | Entities become `unavailable` | The register block could not be read (network hiccup, polling interval smaller than the device response time). Increase the polling interval or the timeout. The *diagnostics* show which block failed. |
 | Only some entities exist | *Create energy sensors* or *Create diagnostic entities* is disabled in the options. |
@@ -228,6 +278,9 @@ The repository ships a simulated Shelly Pro 3EM Modbus server
   (through the official `pytest-homeassistant-custom-component` harness) and checks
   the config flow, the entities, the options flow, the reload and the unload
 
+Continuous integration runs hassfest, the Marketplace validation and the test
+suite on every push, pull request and once a day.
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements_test.txt
@@ -244,6 +297,27 @@ by `scripts/generate_brand_assets.py` (requires Pillow). They are composed from 
 official Shelly mark and wordmark that are vendored in `scripts/assets`, so no
 download is needed to regenerate them.
 
+## Support
+
+Report bugs and feature requests on the
+[issue tracker](https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant/issues).
+Include your Home Assistant version, the integration version and the relevant
+debug logs.
+
+## Release notes
+
+The current release is **1.0.3**, which adds the Marketplace metadata and
+`UpdateFailedUnreachable` support without changing entities, unique IDs or the
+register map. Published releases are on the
+[releases page](https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant/releases).
+
 ## License
 
 [MIT](LICENSE)
+
+## Disclaimer
+
+This project is not affiliated with, endorsed by or supported by Allterco
+Robotics. "Shelly" and "Shelly Pro 3EM" are trademarks of Allterco Robotics and
+are used only to identify the hardware this integration talks to. All trademarks
+are the property of their respective owners.

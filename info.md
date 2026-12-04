@@ -1,63 +1,75 @@
-<p align="center">
-  <img src="custom_components/shelly_pro_3em_modbus/brand/logo.png" alt="Shelly Pro 3EM (Modbus)" width="420">
-</p>
-
 # Shelly Pro 3EM (Modbus)
 
-A custom [Home Assistant](https://www.home-assistant.io/) integration for the
-**Shelly Pro 3EM** and **Shelly Pro 3EM-400** energy meters that talks to the
-device over **Modbus TCP** (port 502).
+Read the **Shelly Pro 3EM** and **Shelly Pro 3EM-400** energy meters over
+**Modbus TCP** (port 502) and bring every measurement, energy value and error
+flag into Home Assistant.
 
-The integration is configured completely in the UI, reads the registers that
-Allterco Robotics documents for the `EM`, `EMData`, `EM1` and `EM1Data`
-components and creates a device with all measurements, energies and error flags.
+The integration is configured completely in the UI and detects automatically
+whether the meter runs the triphase profile (one `EM` component) or the
+monophase profile (three `EM1` components).
 
 > This integration is not affiliated with Allterco Robotics. *Shelly* is a
 > trademark of Allterco Robotics.
 
-## Features
+## At a glance
 
-- **UI configuration** — host, port, Modbus unit ID; no YAML needed
-- **Reconfigure and options flow** — change the connection, the polling interval,
-  the timeout and which entity groups are created
-- **Automatic profile detection** — the `triphase` profile (one `EM` component) and
-  the `monophase` profile (three `EM1` components) are detected automatically
-- **Device information from the device** — MAC address, model code and device name
-  are read from the registers, so the device is identified by its serial number
-  instead of its IP address
-- **Per phase measurements** — voltage, current, active power, apparent power,
-  power factor and frequency for each phase
-- **Energies** — active, returned, reactive and fundamental energy per phase plus
-  the totals, ready for the energy dashboard
-- **Error flags** — meter errors, phase sequence error, neutral conductor errors
-  and the overvoltage/overcurrent/overpower alarms per phase
-- **Diagnostics** — downloadable diagnostics with the device information, the
-  current register values and the blocks that could not be read
-- **Translations** — English and German
+- **UI configuration** for host, port and Modbus unit ID, with a reconfigure step
+  and an options flow for the polling interval, the timeout and the entity groups
+- **Automatic profile detection** for the `triphase` and `monophase` profiles
+- **Device identity from the device**: MAC address, model code and device name are
+  read from the registers, so the meter is identified by its serial number instead
+  of its IP address
+- **Per phase measurements**: voltage, current, active power, apparent power,
+  power factor and frequency
+- **Energies** for the energy dashboard: active, returned, reactive and fundamental
+  energy per phase and as totals
+- **Error flags**: meter errors, phase sequence error, neutral conductor errors and
+  the overvoltage, overcurrent and overpower alarms per phase
+- **Diagnostics** with the device information, the current register values and the
+  blocks that could not be read
+- **Translations** into English and German
 
 ## Requirements
 
 | Requirement | Value |
 | --- | --- |
 | Home Assistant | 2026.9 or newer |
+| Marketplace | Home Assistant 2026.11 or newer, for installation through the Marketplace |
 | Shelly firmware | 1.1.0 or newer (Modbus support for the Pro 3EM) |
 | Device setting | *Modbus TCP* enabled in the device web interface |
 | Network | Port 502 reachable from the Home Assistant host |
 
 ## Installation
 
-1. Open HACS and choose **Integrations**.
-2. Open the three dot menu and choose **Custom repositories**.
-3. Add `https://github.com/acdcnow/Shelly-Pro-3EM-Modbus-for-Home-Assistant` as
-   repository with the category **Integration**.
-4. Search for *Shelly Pro 3EM* in HACS, install it and restart Home Assistant.
+### Marketplace
+
+The Marketplace is part of Home Assistant 2026.11 and newer.
+
+1. Open the Marketplace in Home Assistant.
+2. Search for **Shelly Pro 3EM** and install the integration.
+3. Restart Home Assistant when asked.
+
+If the repository is not in the catalog yet, add it as a custom repository from
+its link in the Marketplace.
+
+### Manual
+
+Copy the folder `custom_components/shelly_pro_3em_modbus` into the
+`custom_components` folder of your Home Assistant configuration and restart Home
+Assistant.
 
 ## Configuration
 
-**Settings → Devices & services → Add integration → Shelly Pro 3EM (Modbus)**,
-then enter host, port and unit ID. The integration reads the device information
-registers and refuses to set up if the device does not answer or if it is not a
-Shelly device with an energy meter component.
+**Settings** > **Devices & services** > **Add integration** > **Shelly Pro 3EM
+(Modbus)**, then enter host, port and unit ID. The integration reads the device
+information registers and refuses to set up if the device does not answer or if
+it is not a Shelly device with an energy meter component.
+
+## Compatibility
+
+Requires **Home Assistant 2026.9 or newer** and supports **2026.12**, including
+the Marketplace category and connectivity metadata and `UpdateFailedUnreachable`
+for a meter that cannot be reached.
 
 ## Full documentation
 

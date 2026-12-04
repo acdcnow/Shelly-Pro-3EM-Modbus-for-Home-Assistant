@@ -11,10 +11,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:  # Home Assistant 2026.12 and newer
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # Home Assistant 2026.11 and older
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
+
 from .client import (
     ShellyDeviceInfo,
     ShellyModbusClient,
     ShellyModbusError,
+    ShellyModbusResponseError,
     async_probe_device,
 )
 from .const import DOMAIN, MANUFACTURER, MODEL_DISPLAY_NAMES, MODEL_PRO_3EM, PROFILE_BLOCKS
@@ -81,6 +87,7 @@ class ShellyPro3EMCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         blocks = PROFILE_BLOCKS[self.profile]
         data: dict[str, Any] = {}
         failed: set[str] = set()
+        rejected: set[str] = set()
 
         for block in blocks:
             try:
@@ -88,12 +95,19 @@ class ShellyPro3EMCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             except ShellyModbusError as err:
                 _LOGGER.debug("Unable to read the %s registers: %s", block.key, err)
                 failed.add(block.key)
+                if isinstance(err, ShellyModbusResponseError):
+                    rejected.add(block.key)
 
         if len(failed) == len(blocks):
             self.unavailable_blocks = failed
             self._failed_updates += 1
             await self._async_maybe_redetect_profile()
-            raise UpdateFailed(
+            # A reachable device that rejects every block has a configuration or
+            # profile problem, which stays an error. Only a device that does not
+            # answer at all is reported as unreachable, which Home Assistant logs
+            # at info level instead of error.
+            error_class = UpdateFailed if rejected else UpdateFailedUnreachable
+            raise error_class(
                 f"unable to read the registers of {self.device.model}"
                 f" at {self.client.host}: {sorted(failed)}"
             )
